@@ -78,7 +78,48 @@
         /* Ajuste de márgenes y paddings de sección */
         .padding-y { padding: 74px 0; }
         @media (max-width: 768px) {
-            .padding-y { padding: 74px 0; }
+            .padding-y { padding: 2rem 0 !important; }
+            
+            /* Forzar espaciados mínimos entre apartados en móvil para flujo de lectura optimizado */
+            .hero .container {
+                padding-top: 5.5rem !important; /* Espacio para header, más compacto */
+                padding-bottom: 2rem !important;
+            }
+            .design-tech-section {
+                padding: 2rem 0 !important;
+            }
+            .emotional-banner {
+                padding: 2rem 0 !important;
+            }
+            .faq-section-dark {
+                padding: 2rem 0 !important;
+            }
+            .color-showcase-section {
+                padding: 2rem 0 !important;
+            }
+            .final-cta {
+                padding: 2.5rem 0 !important;
+            }
+            .lifestyle {
+                padding: 2rem 0 !important;
+            }
+            .how-works {
+                padding: 2rem 0 !important;
+            }
+            .testimonials-section {
+                padding: 2rem 0 !important;
+            }
+            
+            /* Ajustar márgenes de los títulos de sección en móvil */
+            .section-title-global {
+                margin-bottom: 1.5rem !important;
+            }
+            
+            /* Ajustar separación entre layouts y títulos en apartados interactivos */
+            .companion-interactive-layout,
+            .color-interactive-layout {
+                margin-top: 1rem !important;
+            }
         }
         
         /* Estilos para el Fade Scroll en los apartados */
@@ -342,21 +383,43 @@
         }
         @media (max-width: 992px) {
             .hero .container {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-                text-align: center;
-                padding-top: 7rem;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                text-align: center !important;
+                padding-top: 7rem !important;
+                gap: 1.5rem !important;
+            }
+            .hero-content {
+                display: contents !important;
+            }
+            .hero-actions-wrapper {
+                display: contents !important;
+            }
+            .hero h1 {
+                order: 1 !important;
+                margin-bottom: 1rem !important;
+            }
+            .hero p {
+                order: 2 !important;
+                margin-bottom: 1.5rem !important;
+            }
+            .hero-image-wrapper {
+                order: 3 !important;
+                margin-bottom: 1.5rem !important;
+            }
+            .btn-hero {
+                order: 4 !important;
+                margin-bottom: 2rem !important;
+            }
+            .hero-mini-badges {
+                order: 5 !important;
             }
         }
         .hero-content {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-        }
-        @media (max-width: 992px) {
-            .hero-content {
-                align-items: center;
-            }
         }
         .hero h1 { 
             font-size: clamp(1.8rem, 3.2vw, 2.6rem); 
@@ -1803,44 +1866,44 @@
         /* Nuevo apartado: Exhibición de Colores de Sprocket */
         .color-showcase-section {
             background-color: #FAF8F5; /* Coincide con el fondo de diseño */
-            padding: 2.5rem 0 !important;
+            padding: 2rem 0 !important;
         }
         
         /* Color Showcase: Nuevo Diseño Interactivo */
         .color-interactive-layout {
             display: grid;
             grid-template-columns: 1.2fr 1fr; /* Imagen izquierda (1.2fr), colores derecha (1fr) */
-            gap: 2rem 4rem;
+            gap: 1.5rem 4rem;
             align-items: center;
             width: 100%;
             background: rgba(255, 255, 255, 0.12); /* Glassmorphic unificado */
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 32px;
-            padding: 2rem 2.5rem; /* Ajustado el padding vertical */
+            padding: clamp(1.2rem, 2.5vh, 2rem) 2.5rem; /* Ajustado el padding vertical para pantallas chicas */
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.02);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             box-sizing: border-box;
-            margin-top: 3rem;
+            margin-top: 1.5rem; /* Reducido para que quepa en pantalla */
         }
         .color-layout-title {
             grid-column: 1 / -1;
             text-align: center;
-            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
             font-weight: 700;
             color: var(--text-dark);
-            margin: 0 0 0.5rem 0;
+            margin: 0 0 0.25rem 0;
         }
         .color-features-list {
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
+            gap: clamp(0.6rem, 1.2vh, 1rem); /* Espaciado vertical adaptable */
         }
         .color-feature-item {
             display: flex;
             align-items: center;
             gap: 1.5rem;
-            padding: 1.2rem 1.5rem;
+            padding: clamp(0.7rem, 1.3vh, 1.1rem) 1.5rem; /* Padding vertical adaptable */
             border-radius: 16px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.15);
@@ -1879,9 +1942,9 @@
         }
         
         .color-main-img {
-            width: 100%;
-            max-width: 480px; /* Cap size so it doesn't get too large */
-            height: auto;
+            width: auto;
+            max-width: 100%;
+            max-height: clamp(220px, 35vh, 380px); /* Altura máxima controlada para que quepa en cualquier pantalla */
             object-fit: contain;
             display: block;
             margin: 0 auto;
@@ -1897,12 +1960,93 @@
         @media (max-width: 992px) {
             .color-interactive-layout {
                 grid-template-columns: 1fr;
-                gap: 2.5rem;
+                gap: 2rem;
                 padding: 1.5rem;
                 border-radius: 20px;
             }
+            .color-features-list {
+                display: grid !important;
+                grid-template-columns: repeat(4, 1fr) !important;
+                gap: 1rem !important;
+                position: relative !important;
+                padding-bottom: 7rem !important; /* Espacio para que quepa la info del color activo abajo */
+                width: 100% !important;
+                max-width: 320px !important;
+                margin: 0 auto !important;
+            }
+            .color-feature-item {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                position: static !important; /* Permite posicionar la info respecto a .color-features-list */
+                padding: 0 !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                width: 100% !important;
+                transform: none !important;
+            }
             .color-feature-item:hover {
-                transform: none;
+                transform: none !important;
+            }
+            
+            /* Darle el estilo de botón circular al dot en lugar de al contenedor del item */
+            .color-features-list .color-indicator-dot {
+                width: 48px !important;
+                height: 48px !important;
+                border-radius: 50% !important;
+                border: 2px solid rgba(0, 0, 0, 0.08) !important;
+                box-sizing: border-box !important;
+                transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.04) !important;
+            }
+            .color-feature-item.active .color-indicator-dot {
+                transform: scale(1.15) !important;
+                border-color: var(--color-terracotta) !important;
+                box-shadow: 0 8px 20px rgba(182, 108, 62, 0.25) !important;
+            }
+            
+            .color-feature-item .feature-item-text {
+                display: none !important; /* Ocultar descripciones de todos */
+            }
+            .color-feature-item.active .feature-item-text {
+                display: block !important;
+                position: absolute !important;
+                left: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                width: 100% !important;
+                text-align: center !important;
+                padding: 0.8rem 1rem !important;
+                background: rgba(255, 255, 255, 0.35) !important; /* Contenedor sutil con fondo por debajo */
+                border: 1px solid rgba(0, 0, 0, 0.06) !important;
+                border-radius: 16px !important;
+                backdrop-filter: blur(8px) !important;
+                -webkit-backdrop-filter: blur(8px) !important;
+                box-sizing: border-box !important;
+                animation: slideDownFadeColor 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+            }
+            .color-feature-item.active .feature-item-text h3 {
+                font-size: 1.1rem !important;
+                margin: 0 0 0.25rem 0 !important;
+                color: var(--text-dark) !important;
+            }
+            .color-feature-item.active .feature-item-text p {
+                font-size: 0.82rem !important;
+                color: rgba(17, 17, 21, 0.8) !important;
+                margin: 0 !important;
+                line-height: 1.4 !important;
+            }
+        }
+        @keyframes slideDownFadeColor {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
             .selectors-right {
@@ -1982,8 +2126,8 @@
 
             .design-tech-section,
             .color-showcase-section {
-                padding-top: clamp(30px, 4vh, 50px) !important;
-                padding-bottom: clamp(30px, 4vh, 50px) !important;
+                padding-top: clamp(20px, 3vh, 40px) !important;
+                padding-bottom: clamp(20px, 3vh, 40px) !important;
             }
 
             /* Excepción para Hero Container (50% / 50%) y Emotional Banner (40% / 60% para que el GIF ocupe 60%) */
@@ -2178,64 +2322,123 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 2.5rem;
             margin-top: 3.5rem;
+            width: 100%;
         }
         .benefit-card {
-            background: rgba(255, 255, 255, 0.4);
-            border-radius: 16px;
-            padding: 2.5rem 2rem;
+            background: rgba(255, 255, 255, 0.25);
             border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
-            transition: var(--transition-primary);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
+            
+            /* Entry animation default state */
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        /* Entrance triggers */
+        .beneficios-section.is-visible .benefit-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .beneficios-section.is-visible .benefit-card:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+        .beneficios-section.is-visible .benefit-card:nth-child(2) {
+            transition-delay: 0.3s;
+        }
+        .beneficios-section.is-visible .benefit-card:nth-child(3) {
+            transition-delay: 0.5s;
+        }
+        
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(182, 108, 62, 0.08) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 0;
+            pointer-events: none;
         }
         .benefit-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.75);
-            border-color: rgba(255, 255, 255, 0.7);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            transition-delay: 0s !important;
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.45);
+            border-color: var(--color-terracotta);
+            box-shadow: 0 20px 40px rgba(182, 108, 62, 0.06);
         }
-        .benefit-icon-wrapper {
-            background: var(--color-terracotta);
-            color: #ffffff;
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
+        .benefit-card:hover::before {
+            opacity: 1;
+        }
+        .benefit-card.active {
+            transition-delay: 0s !important;
+            background: rgba(255, 255, 255, 0.65);
+            border-color: var(--color-terracotta);
+            box-shadow: 0 20px 40px rgba(182, 108, 62, 0.1);
+            transform: scale(1.02);
+        }
+        .benefit-img-wrapper {
+            width: 110px;
+            height: 110px;
+            margin-bottom: 1.8rem;
             display: flex;
-            justify-content: center;
             align-items: center;
-            margin-bottom: 1.5rem;
-            transition: var(--transition-primary);
+            justify-content: center;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 1;
         }
-        .benefit-card:hover .benefit-icon-wrapper {
-            transform: rotate(5deg) scale(1.05);
+        .benefit-card:hover .benefit-img-wrapper {
+            transform: scale(1.1) rotate(3deg);
         }
-        .benefit-icon-wrapper svg {
-            width: 26px;
-            height: 26px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+        .benefit-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
         .benefit-card h3 {
             font-size: 1.25rem;
             font-weight: 700;
             color: var(--text-dark);
-            margin-bottom: 0.75rem;
+            margin: 0 0 0.8rem 0;
+            z-index: 1;
+            transition: color 0.3s ease;
+        }
+        .benefit-card:hover h3 {
+            color: var(--color-terracotta);
         }
         .benefit-card p {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             color: rgba(17, 17, 21, 0.75);
-            line-height: 1.6;
+            line-height: 1.55;
+            margin: 0;
+            z-index: 1;
         }
         @media (max-width: 992px) {
             .benefits-grid {
                 grid-template-columns: 1fr;
                 gap: 1.5rem;
                 margin-top: 2rem;
+            }
+            .benefit-card {
+                padding: 2rem 1.5rem;
+            }
+            .benefit-img-wrapper {
+                width: 90px;
+                height: 90px;
+                margin-bottom: 1.2rem;
             }
         }
 
@@ -2424,11 +2627,10 @@
         <nav class="desktop-nav">
             <a href="#heroSection">Inicio</a>
             <a href="#designTechSection">Características</a>
-            <a href="#beneficiosSection">Tecnología ZINK</a>
             <a href="#pasos">Paso a Paso</a>
-            <a href="#coloresSection">Colores</a>
             <a href="#lifestyle">Inspiración</a>
             <a href="#faq">Preguntas</a>
+            <a href="#coloresSection">Colores</a>
         </nav>
 
         <div class="nav-actions">
@@ -2452,11 +2654,10 @@
         <nav class="mobile-nav-links">
             <a href="#heroSection" class="mobile-link">Inicio</a>
             <a href="#designTechSection" class="mobile-link">Características</a>
-            <a href="#beneficiosSection" class="mobile-link">Tecnología ZINK</a>
             <a href="#pasos" class="mobile-link">Paso a Paso</a>
-            <a href="#coloresSection" class="mobile-link">Colores</a>
             <a href="#lifestyle" class="mobile-link">Inspiración</a>
             <a href="#faq" class="mobile-link">Preguntas</a>
+            <a href="#coloresSection" class="mobile-link">Colores</a>
             <a href="#finalCta" class="mobile-link btn btn-dark" style="margin-top: 2rem; color: #fff;">Descubrir</a>
         </nav>
     </div>
@@ -2465,7 +2666,7 @@
         <div class="container">
             <div class="hero-content">
                 <h1>Tus recuerdos merecen<br><span>SALIR DE LA PANTALLA</span></h1>
-                <p>Portabilidad absoluta para transformar instantes digitales<br>en experiencias tangibles, estés donde estés.</p>
+                <p>Portabilidad absoluta para llevar tus recuerdos del celular<br>al papel, estés donde estés.</p>
                 <div class="hero-actions-wrapper">
                     <a href="#designTechSection" class="btn btn-hero">Descubrí Sprocket</a>
                     <div class="hero-mini-badges">
@@ -2532,37 +2733,31 @@
     <!-- Sección Beneficios Clave (Con Fade Scroll) -->
     <section class="beneficios-section padding-y fade-in-section" id="beneficiosSection">
         <div class="container">
-            <h2 class="section-title-global text-center">¿Por qué elegir HP Sprocket Select?</h2>
+            <h2 class="section-title-global text-center">La compañera ideal para tus fotos</h2>
             <div class="benefits-grid">
-                <div class="benefit-card">
-                    <div class="benefit-icon-wrapper">
-                        <!-- Icono ZINK sin tinta -->
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0zM12 20a6 6 0 1 0-4.24-1.76A5.96 5.96 0 0 0 12 20zm-1-8V7h2v5zm0 3v-2h2v2z"/>
-                        </svg>
+                <!-- Card 1 -->
+                <div class="benefit-card active">
+                    <div class="benefit-img-wrapper">
+                        <img src="assets/img/zink-logo.png" alt="Tecnología ZINK sin tinta" class="benefit-img">
                     </div>
-                    <h3>Tecnología ZINK</h3>
-                    <p>Impresión térmica premium sin cartuchos. Olvidate de la tinta y disfrutá de fotos instantáneas al instante.</p>
+                    <h3>Sin cartuchos</h3>
+                    <p>Impresión térmica premium. Olvidate de la tinta y los repuestos costosos.</p>
                 </div>
+                <!-- Card 2 -->
                 <div class="benefit-card">
-                    <div class="benefit-icon-wrapper">
-                        <!-- Icono Papel Adhesivo -->
-                        <svg viewBox="0 0 24 24">
-                            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
-                        </svg>
+                    <div class="benefit-img-wrapper">
+                        <img src="assets/img/tecnono.png" alt="Papel Autoadhesivo" class="benefit-img">
                     </div>
-                    <h3>Papel Autoadhesivo</h3>
-                    <p>Formato de 2.3 x 3.4 pulgadas con reverso adhesivo. Resistente a manchas, agua y roturas, ideal para pegar donde quieras.</p>
+                    <h3>Papel Adhesivo</h3>
+                    <p>Resistente al agua y manchas. Despegá y pegá tus recuerdos donde quieras.</p>
                 </div>
+                <!-- Card 3 -->
                 <div class="benefit-card">
-                    <div class="benefit-icon-wrapper">
-                        <!-- Icono App Personalización -->
-                        <svg viewBox="0 0 24 24">
-                            <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-4-6h-2v2h2v-2zm0-4h-2v2h2V9zm3 4h-2v2h2v-2zm0-4h-2v2h2V9zm-6 4H8v2h2v-2zm0-4H8v2h2V9z"/>
-                        </svg>
+                    <div class="benefit-img-wrapper">
+                        <img src="assets/img/Fotitos.png" alt="Filtros y Marcos" class="benefit-img">
                     </div>
-                    <h3>Filtros y Marcos</h3>
-                    <p>Personalizá tus fotos con la app gratuita HP Sprocket. Agregá stickers, texto, marcos exclusivos y filtros creativos.</p>
+                    <h3>Diseño Creativo</h3>
+                    <p>Personalizá desde la app. Añadí stickers, marcos y textos únicos.</p>
                 </div>
             </div>
         </div>
@@ -2635,7 +2830,7 @@
             <h2 class="section-title-global">De la cámara a tus manos</h2>
             <div class="steps-grid">
                 <div class="step-card">
-                    <span class="step-number">01</span>
+                    <span class="step-number">1</span>
                     <div class="step-img-container">
                         <img src="assets/img/iphone-bt.png" alt="Sincronización Bluetooth" class="step-img">
                     </div>
@@ -2643,17 +2838,17 @@
                     <p>Sincronización rápida e inalámbrica mediante Bluetooth 5.0. Conectá tu smarthphone de forma directa para enviar todas tus fotos en pocos segundos.</p>
                 </div>
                 <div class="step-card">
-                    <span class="step-number">02</span>
+                    <span class="step-number">2</span>
                     <div class="step-img-container">
-                        <img src="assets/img/imprimir.png" alt="Personalización y edición" class="step-img">
+                        <img src="assets/img/personalizacion.png" alt="Personalización y edición" class="step-img">
                     </div>
                     <h4>Personalizá</h4>
                     <p>Editá tus fotos desde la app HP Sprocket. Agregá filtros vintage, stickers divertidos, marcos estacionales y textos personalizados antes de imprimir.</p>
                 </div>
                 <div class="step-card">
-                    <span class="step-number">03</span>
+                    <span class="step-number">3</span>
                     <div class="step-img-container">
-                        <img src="assets/img/personalizacion.png" alt="Impresión final ZINK" class="step-img">
+                        <img src="assets/img/imprimir.png" alt="Impresión final ZINK" class="step-img">
                     </div>
                     <h4>Imprimí</h4>
                     <p>Imprimí al instante en papel fotográfico adhesivo de alta calidad. Retirá el dorso protector de la hoja y convertí cualquier objeto en tu lienzo ideal.</p>
@@ -3392,6 +3587,15 @@
                         showMediaInLightbox(prevIndex);
                     }
                 }
+            });
+
+            // 5.5. Interactive Benefit Cards Highlight Selector
+            const benefitCards = document.querySelectorAll('.benefit-card');
+            benefitCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    benefitCards.forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                });
             });
 
             // 6. Color Showcase Interactivity: Nuevo switcher interactivo parecido a Características
